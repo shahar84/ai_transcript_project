@@ -9,7 +9,7 @@ def download_video(url: str, name: str, output_dir: Path) -> Path:
     ydl_opts = {
         "format": _VIDEO_FORMAT,
         "outtmpl": str(output_dir / f"{name}.%(ext)s"),
-        "quiet": True,
+        "noplaylist": True, "quiet": True,
     }
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
         ydl.download([url])
@@ -20,6 +20,6 @@ def download_video(url: str, name: str, output_dir: Path) -> Path:
 
 
 def get_video_title(url: str) -> str:
-    with yt_dlp.YoutubeDL({"quiet": True}) as ydl:
+    with yt_dlp.YoutubeDL({"noplaylist": True, "quiet": True}) as ydl:
         info = ydl.extract_info(url, download=False)
         return info["title"]

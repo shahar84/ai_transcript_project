@@ -49,19 +49,19 @@ The system prompt is the most important part. It shapes everything about what th
 - "no bullet points, headers, or lists" — the output will be read aloud, so formatting would sound broken
 - word count guidance — keeps the episode a reasonable length
 
-### `save_script(script_text, video_name, output_folder)`
+### `save_script(script_text, podcast_dir)`
 
-Saves the script as `video-name-podcast-script.txt` in the project's output folder.
+Saves the script as `script.txt` in the project’s podcast folder.
 
 ---
 
 ## The New CLI Command
 
 ```bash
-uv run transcript script my-project my-video
+uv run transcript script my-project
 ```
 
-This reads the `.txt` transcript from the project's output folder and writes the podcast script next to it.
+This combines all .txt files under transcripts/ and writes podcast/script.txt.
 
 Try it:
 
@@ -70,10 +70,10 @@ Try it:
 uv run transcript run my-project
 
 # Then generate the podcast script
-uv run transcript script my-project my-video-name
+uv run transcript script my-project
 ```
 
-Open the resulting `-podcast-script.txt` file. Read it aloud. Does it sound natural? Does it flow?
+Open the resulting `script.txt` file. Read it aloud. Does it sound natural? Does it flow?
 
 ---
 
@@ -107,7 +107,7 @@ If the generated script has any of the above issues, fix them before moving to S
 ## Checkpoint
 
 - [ ] My `OPENAI_API_KEY` is in `.env` and the command runs without errors
-- [ ] I have a `-podcast-script.txt` file in the project output folder
+- [ ] I have a `script.txt` file in the podcast folder
 - [ ] I read the script aloud and it sounds natural
 - [ ] I understand what the system prompt does and tried at least one change
 

@@ -92,7 +92,7 @@ TTS_PROMPT=Speak slowly and clearly, like a documentary narrator.
 
 Open `tts.py`. There are two main pieces:
 
-### `_split_into_chunks(text)`
+### `split_into_chunks(text)`
 
 Gemini TTS has a character limit per request. This function splits the script into sentence-sized pieces so each one fits within that limit.
 

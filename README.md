@@ -1,4 +1,20 @@
-# AI Transcript Project
+# Build a two-host podcast from a video
+
+[Student lab](WORKSHOP.md) · [Instructor run sheet](INSTRUCTOR.md) · [Catch-up files](checkpoints/)
+
+Start with a video. Recover its words, ask a question, then turn the answer into a conversation between Maya and Dan. This workshop explores how to build a NotebookLM-style experience from public tools.
+
+**First sound in under a minute after installation.** From the repository root, with [uv](https://docs.astral.sh/uv/getting-started/installation/) installed, run
+
+```sh
+uv sync --locked --python 3.12
+uv run checkpoints/05_voices.py
+```
+
+Play `projects/classroom/podcast/demo/episode.wav`. The offline exercise joins four supplied speech clips. The [live path](WORKSHOP.md#make-your-own-episode) generates new audio from your sources. Only the live path needs API keys.
+
+## Original single-host course
+
 
 A Python tool that downloads YouTube videos and transcribes them using AI. Built step by step as a learning project.
 
@@ -38,8 +54,10 @@ uv run transcript create my-project
 # Add YouTube URLs to projects/my-project/urls.txt
 # Format: URL optional-name
 
-# Run the pipeline
+# Transcribe, write and voice the single-host episode
 uv run transcript run my-project
+uv run transcript script my-project
+uv run transcript podcast my-project
 ```
 
 Output files land in:
@@ -55,5 +73,6 @@ Output files land in:
 - [UV](https://docs.astral.sh/uv/) — fast Python package manager
 - [ffmpeg](https://ffmpeg.org/) — audio/video processing
 - [Replicate](https://replicate.com) account and API token
+- OpenAI API key for live script generation
 
 Full setup instructions are in [Step 1](steps/step-01-setup.md).
