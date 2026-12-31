@@ -12,7 +12,6 @@ from pathlib import Path
 
 from config import settings
 
-replicate.api_token = settings.REPLICATE_API_TOKEN
 
 
 def extract_audio(video_path: str | Path, output_folder: str | Path = "output") -> Path:
@@ -25,6 +24,8 @@ def extract_audio(video_path: str | Path, output_folder: str | Path = "output") 
 
 
 def transcribe_audio(file_path: str | Path) -> dict:
+    if not settings.REPLICATE_API_TOKEN:
+        raise ValueError("Set REPLICATE_API_TOKEN in .env for live transcription.")
     with open(file_path, "rb") as f:
         return replicate.run(
             settings.TRANSCRIBE_MODEL,

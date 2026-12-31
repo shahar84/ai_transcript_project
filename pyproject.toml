@@ -18,7 +18,8 @@ dependencies = [
 
 [tool.uv]
 package = true
-dev-dependencies = [
+[dependency-groups]
+dev = [
     "pytest",
     "pytest-mock",
 ]
@@ -27,4 +28,4 @@ dev-dependencies = [
 transcript = "cli:app"
 
 [tool.setuptools]
-py-modules = ["cli", "config", "downloader", "llm", "main", "project", "tts"]
+py-modules = ["cli", "config", "downloader", "llm", "main", "project", "tts", "dialogue"]

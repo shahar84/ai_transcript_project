@@ -1,0 +1,11 @@
+{
+  "question": "What helped students remember words?",
+  "language": "en",
+  "source_ids": ["s1"],
+  "turns": [
+    {"host":"Maya", "text":"What if the best study trick is closing your book?", "sources":["s1"]},
+    {"host":"Dan", "text":"In this class, students who practiced recall remembered seven words a week later.", "sources":["s1"]},
+    {"host":"Maya", "text":"And the students who read the list three times?", "sources":["s1"]},
+    {"host":"Dan", "text":"They remembered four. But with only twelve students, we should try this again in a bigger class.", "sources":["s1"]}
+  ]
+}

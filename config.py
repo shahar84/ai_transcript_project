@@ -9,7 +9,7 @@ load_dotenv(dotenv_path=env_path)
 
 
 class Settings(BaseSettings):
-    REPLICATE_API_TOKEN: str
+    REPLICATE_API_TOKEN: str = ""
     TRANSCRIBE_MODEL: str = "vaibhavs10/incredibly-fast-whisper:3ab86df6c8f54c11309d4d1f930ac292bad43ace52d10c80d87eb258b3c9f79c"
     TTS_MODEL: str = "google/gemini-3.1-flash-tts"
     TTS_VOICE: str = "Kore"
